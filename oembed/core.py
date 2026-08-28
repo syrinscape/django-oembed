@@ -62,8 +62,6 @@ def re_parts(regex_list, text):
     >>> list(re_parts([first_re, second_re, third_re], 'This is an asdf test.'))
     [(-1, 'This is '), (1, 'an'), (-1, ' '), (0, 'asdf'), (-1, ' test.')]
     """
-    def match_compare(x, y):
-        return x.start() - y.start()
     prev_end = 0
     iter_dict = dict((r, r.finditer(text)) for r in regex_list)
     
@@ -72,27 +70,28 @@ def re_parts(regex_list, text):
     
     # Bootstrap the search with the first hit for each iterator
     for regex, iterator in list(iter_dict.items()):
+        rule_index = regex_list.index(regex)
         try:
             match = next(iterator)
-            heappush(matches, (match.start(), match))
+            heappush(matches, (match.start(), rule_index, match))
         except StopIteration:
             iter_dict.pop(regex)
     
     # Process matches, revisiting each iterator from which a match is used
     while matches:
         # Get the earliest match
-        start, match = heappop(matches)
+        start, rule_index, match = heappop(matches)
         end = match.end()
         if start > prev_end:
             # Yield the text from current location to start of match
             yield (-1, text[prev_end:start])
         # Yield the match
-        yield (regex_list.index(match.re), text[start:end])
+        yield (rule_index, text[start:end])
         # Get the next match from the iterator for this match
         if match.re in iter_dict:
             try:
                 newmatch = next(iter_dict[match.re])
-                heappush(matches, (newmatch.start(), newmatch))
+                heappush(matches, (newmatch.start(), rule_index, newmatch))
             except StopIteration:
                 iter_dict.pop(match.re)
         prev_end = end
