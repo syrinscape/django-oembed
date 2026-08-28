@@ -23,7 +23,7 @@ class ProviderRule(models.Model):
     endpoint = models.CharField(_("endpoint"), max_length=2000)
     format = models.IntegerField(_("format"), choices=FORMAT_CHOICES)
 
-    def __unicode__(self):
+    def __str__(self):
         return self.name or self.endpoint
 
 
@@ -41,7 +41,7 @@ class StoredOEmbed(models.Model):
         verbose_name = u'Stored OEmbed'
         verbose_name_plural = u'Stored OEmbeds'
 
-    def __unicode__(self):
+    def __str__(self):
         return self.match
 
     def get_json(self, name):
