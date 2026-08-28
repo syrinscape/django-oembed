@@ -2,12 +2,12 @@ from django.test import TestCase
 from oembed.core import replace
 
 class OEmbedTests(TestCase):
-    noembed = ur"This is text that should not match any regex."
-    end = ur"There is this great video at %s"
-    start = ur"%s is a video that I like."
-    middle = ur"There is a movie here: %s and I really like it."
-    trailing_comma = ur"This is great %s, but it might not work."
-    trailing_period = ur"I like this video, located at %s."
+    noembed = r"This is text that should not match any regex."
+    end = r"There is this great video at %s"
+    start = r"%s is a video that I like."
+    middle = r"There is a movie here: %s and I really like it."
+    trailing_comma = r"This is great %s, but it might not work."
+    trailing_period = r"I like this video, located at %s."
 
     locs = [u"http://www.viddler.com/explore/SYSTM/videos/49/",
             u"http://www.slideshare.net/hues/easter-plants",
@@ -57,8 +57,8 @@ class OEmbedTests(TestCase):
     def get_oembed(self, url):
         try:
             return replace('%s' % url)
-        except Exception, e:
-            self.fail("URL: %s failed for this reason: %s" % (url, str(e)))
+        except Exception as error:
+            self.fail("URL: %s failed for this reason: %s" % (url, str(error)))
 
     def testNoEmbed(self):
         self.assertEquals(
