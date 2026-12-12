@@ -8,7 +8,7 @@ try:
 except ImportError:
     import datetime
     now = datetime.datetime.now
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 JSON = 1
 XML = 2

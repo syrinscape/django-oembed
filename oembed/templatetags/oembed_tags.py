@@ -4,7 +4,7 @@ from urllib.parse import unquote, unquote_plus
 import django
 from django import template
 from django.template.defaultfilters import stringfilter
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 from oembed.core import replace
 from oembed.models import StoredOEmbed
 
@@ -13,17 +13,17 @@ register = template.Library()
 @register.filter
 def unescape(text):
     """Decoding HTML Entities to Text in Python"""
-    return force_text(HTMLParser().unescape(text))
+    return force_str(HTMLParser().unescape(text))
 
 
 @register.filter
 def urlunquote(quoted_url):
-    return force_text(unquote(force_text(quoted_url)))
+    return force_str(unquote(force_str(quoted_url)))
 
 
 @register.filter
 def urlunquote_plus(quoted_url):
-    return force_text(unquote_plus(force_text(quoted_url)))
+    return force_str(unquote_plus(force_str(quoted_url)))
 
 
 def oembed(input, args=None):
